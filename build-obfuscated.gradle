@@ -120,3 +120,21 @@ publishing {
 	repositories {
 	}
 }
+
+// IntelliJ 2026.2 turns the dots in a node's name into underscores when it names modules
+// (root.1_21_1.main), but Loom writes its run configurations for root.1.21.1.main, which then
+// don't run. Once the IDE has imported the project, point them at the name it actually uses.
+tasks.named("ideaSyncTask") {
+    def ideaDir = rootProject.file(".idea")
+    def dotted = "${rootProject.name}.${project.name}.".toString()
+    def underscored = "${rootProject.name}.${project.name.replace('.', '_')}.".toString()
+    doLast {
+        def modules = new File(ideaDir, "modules.xml")
+        if (dotted == underscored || !modules.exists() || !modules.text.contains(underscored)) return
+        new File(ideaDir, "runConfigurations").listFiles({ File f -> f.name.endsWith(".xml") } as FileFilter)?.each { File f ->
+            def text = f.text
+            def fixed = text.replace("<module name=\"" + dotted, "<module name=\"" + underscored)
+            if (fixed != text) f.text = fixed
+        }
+    }
+}
