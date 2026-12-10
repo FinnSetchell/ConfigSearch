@@ -1,5 +1,10 @@
 # Config Search
 
+## [1.1.1] - 2026-12-10
+
+### Added
+- Support for Minecraft 26.4
+
 ## [1.1.0] - 2026-09-26
 
 ### Added
