@@ -62,9 +62,12 @@ targets:
       # on 21 it still carries class-file major 61 and `"java": ">=17"`, verified
       # on the produced ConfigSearch-fabric-1.20.1-1.0.0.jar.
       # The forge branch is on Stonecutter 0.9.6 too, so the same applies there.
-      - { mc: "1.20.1",  java: 21 }
-      - { mc: "1.21.1",  java: 21 }
-      - { mc: "1.21.11", java: 21 }
+      # Since 26.4 this branch needs 25 for every build: Gradle configures every
+      # node, and the 26.4 node's Loom 1.19.7 refuses a JVM older than 25. Each
+      # node's toolchain still sets the jar's class-file version.
+      - { mc: "1.20.1",  java: 25 }
+      - { mc: "1.21.1",  java: 25 }
+      - { mc: "1.21.11", java: 25 }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
       - { mc: "26.4",    java: 25 }
