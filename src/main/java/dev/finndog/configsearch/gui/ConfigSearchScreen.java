@@ -68,7 +68,20 @@ public final class ConfigSearchScreen extends Screen {
 	}
 	*///?}
 
-	//? if >= 26.1.2 {
+	//? if >= 26.4 {
+	/*@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		graphics.centeredText(this.font, this.title, this.width / 2, 8, WHITE);
+		if (this.status != null) {
+			graphics.centeredText(this.font, this.status, this.width / 2, this.statusY(), GRAY);
+		}
+		ResultEntry hovered = this.resultsList.hoveredEntry();
+		if (hovered != null && hovered.option.description() != null) {
+			graphics.setTooltipForNextFrame(this.font, hovered.option.description(), graphics.mouseX(), graphics.mouseY());
+		}
+	}
+	*///?} else if >= 26.1.2 {
 	/*@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		super.extractRenderState(graphics, mouseX, mouseY, delta);
@@ -251,7 +264,16 @@ public final class ConfigSearchScreen extends Screen {
 			return this.option.optionName();
 		}
 
-		//? if >= 26.1.2 {
+		//? if >= 26.4 {
+		/*@Override
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+			graphics.text(ConfigSearchScreen.this.font, this.option.optionName(), this.getContentX() + 2, this.getContentY() + 1, WHITE);
+			List<String> lines = this.breadcrumbLines();
+			for (int i = 0; i < lines.size(); i++) {
+				graphics.text(ConfigSearchScreen.this.font, Component.literal(lines.get(i)), this.getContentX() + 2, this.getContentY() + 12 + i * 10, GRAY);
+			}
+		}
+		*///?} else if >= 26.1.2 {
 		/*@Override
 		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
 			graphics.text(ConfigSearchScreen.this.font, this.option.optionName(), this.getContentX() + 2, this.getContentY() + 1, WHITE);
