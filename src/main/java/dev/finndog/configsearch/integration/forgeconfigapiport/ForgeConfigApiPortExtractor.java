@@ -12,9 +12,15 @@ import java.util.Locale;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+//? if >= 26.4 {
+/*import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
+*///?} else {
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.config.ModConfigs;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+//?}
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -37,7 +43,7 @@ public final class ForgeConfigApiPortExtractor implements ScreenOptionExtractor 
 			List<ConfigOptionEntry> entries = new ArrayList<>();
 			for (ModConfig config : ModConfigs.getModConfigs(modId)) {
 				ModConfig.Type type = config.getType();
-				if (type != ModConfig.Type.CLIENT && type != ModConfig.Type.COMMON) {
+				if (type != ModConfig.Type.CLIENT && type != ModConfig.Type./*? if >= 26.4 {*//*LOCAL*//*?} else {*/COMMON/*?}*/) {
 					continue;
 				}
 				if (!(config.getSpec() instanceof ModConfigSpec spec)) {

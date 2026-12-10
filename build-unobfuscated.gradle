@@ -54,7 +54,9 @@ dependencies {
 	localRuntime "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
 	compileOnly "maven.modrinth:midnightlib:${project.midnightlib_version}"
-	localRuntime "maven.modrinth:midnightlib:${project.midnightlib_version}"
+	if (project.findProperty('midnightlib_runtime') != 'false') {
+		localRuntime "maven.modrinth:midnightlib:${project.midnightlib_version}"
+	}
 
 	if (project.hasProperty('catalogue_file_id')) {
 		localRuntime "curse.maven:catalogue-459701:${project.catalogue_file_id}"
