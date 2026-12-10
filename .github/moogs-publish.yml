@@ -67,6 +67,7 @@ targets:
       - { mc: "1.21.11", java: 21 }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
+      - { mc: "26.4",    java: 25 }
   - branch: forge
     loaders: [forge]
     buildCommand: ":{mc}:build"
@@ -85,3 +86,4 @@ targets:
       - { mc: "26.1.2",  java: 25 }
       - { mc: "26.2",    java: 25 }
       - { mc: "26.3",    java: 25 }
+      - { mc: "26.4",    java: 25 }
