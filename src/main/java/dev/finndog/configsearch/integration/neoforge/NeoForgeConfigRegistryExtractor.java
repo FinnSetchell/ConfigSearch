@@ -84,7 +84,7 @@ public final class NeoForgeConfigRegistryExtractor implements ScreenOptionExtrac
 			}
 			for (ModConfig config : configs) {
 				ModConfig.Type type = config.getType();
-				if (type != ModConfig.Type.CLIENT && type != ModConfig.Type.COMMON) {
+				if (type != ModConfig.Type.CLIENT && type != ModConfig.Type./*? if >= 26.4 {*//*LOCAL*//*?} else {*/COMMON/*?}*/) {
 					continue;
 				}
 				if (!(config.getSpec() instanceof ModConfigSpec spec)) {
